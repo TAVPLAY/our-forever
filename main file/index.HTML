@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever 💍</title>
+
+<style>
+body{
+margin:0;
+font-family:Georgia, serif;
+background:linear-gradient(135deg,#f8f4e9,#fdf6e3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+position:relative;
+}
+
+/* Falling Petals */
+.petal{
+position:absolute;
+font-size:18px;
+animation:fall linear infinite;
+opacity:0.7;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+/* Proposal Card */
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+max-width:420px;
+width:90%;
+text-align:center;
+display:none;
+position:relative;
+z-index:2;
+animation:fadeIn 1.5s ease-in-out;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{color:#b48b3c;font-size:22px;}
+p{color:#444;line-height:1.6;font-size:15px;}
+
+button{
+padding:10px 22px;
+margin:10px;
+border-radius:25px;
+border:none;
+cursor:pointer;
+font-size:14px;
+transition:.3s;
+}
+
+#yesBtn{
+background:#b48b3c;
+color:white;
+box-shadow:0 5px 20px rgba(180,139,60,0.4);
+}
+
+#noBtn{
+background:#d4b483;
+color:white;
+position:absolute;
+}
+
+button:hover{transform:scale(1.05);}
+
+/* Lock Screen */
+#lock{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#fdf6e3,#f8f4e9);
+z-index:3;
+}
+
+.lockBox{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+text-align:center;
+width:85%;
+max-width:300px;
+}
+
+input{
+padding:8px;
+border-radius:20px;
+border:1px solid #ccc;
+margin:10px;
+width:80%;
+text-align:center;
+}
+
+/* Wedding Page */
+#weddingPage{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+animation:fadeWedding 2s ease-in-out;
+}
+
+@keyframes fadeWedding{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin-top:20px;
+}
+
+.gallery img{
+width:110px;
+height:140px;
+object-fit:cover;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Lock -->
+<div id="lock">
+<div class="lockBox">
+<h3 style="color:#b48b3c;">💌 A Private Moment</h3>
+<input type="password" id="pass" placeholder="Enter Secret">
+<br>
+<button onclick="unlock()">Enter 💍</button>
+<p id="wrong" style="color:red;"></p>
+</div>
+</div>
+
+<!-- Proposal Page -->
+<div class="card" id="main">
+
+<h1>My Love 💍</h1>
+
+<p>
+Loving you isn’t something I do sometimes.  
+It’s something I choose every single day.  
+
+<br><br>
+
+I don’t want temporary moments with you.  
+I want late-night talks, shared dreams,  
+and a lifetime by your side.  
+
+<br><br>
+
+Aalu…  
+Will you walk with me into forever?
+</p>
+
+<h3 style="color:#b48b3c;">Forever Yours, Tanmay</h3>
+
+<button id="yesBtn" onclick="goToWedding()">YES 💖</button>
+<button id="noBtn">No 🙈</button>
+
+</div>
+
+<!-- Wedding Page -->
+<div id="weddingPage">
+
+<h1 style="font-size:28px;color:#b48b3c;">💍 Thank You For Saying Yes 💍</h1>
+
+<p style="max-width:360px;color:#555;font-size:16px;margin-top:15px;">
+Thank you for choosing me.  
+Thank you for trusting our love.  
+
+From this moment on,  
+I promise to stand by you,  
+to grow with you,  
+and to love you my Aalu — every single day.  
+
+Our forever truly begins now.
+</p>
+
+<div class="gallery">
+<img src="memory1.jpeg">
+<img src="memory2.jpeg">
+<img src="memory3.jpeg">
+<img src="memory4.jpeg">
+</div>
+
+</div>
+
+<script>
+
+/* Falling Petals */
+setInterval(()=>{
+let petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌸";
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),10000);
+},600);
+
+/* Unlock */
+function unlock(){
+if(document.getElementById("pass").value==="forever"){
+document.getElementById("lock").style.display="none";
+document.getElementById("main").style.display="block";
+}else{
+document.getElementById("wrong").innerText="Only she knows the secret 💍";
+}
+}
+
+/* Go To Wedding Page */
+function goToWedding(){
+document.getElementById("main").style.display="none";
+document.getElementById("weddingPage").style.display="flex";
+}
+
+/* Teasing NO Button */
+const noBtn=document.getElementById("noBtn");
+const card=document.getElementById("main");
+
+const emojis=["🙈","😜","😏","😂","🤭","💁‍♂️"];
+let emojiIndex=0;
+
+function teaseMove(){
+emojiIndex=(emojiIndex+1)%emojis.length;
+noBtn.innerHTML="No "+emojis[emojiIndex];
+
+const maxX=card.clientWidth-noBtn.offsetWidth-20;
+const maxY=card.clientHeight-noBtn.offsetHeight-20;
+
+noBtn.style.left=Math.random()*maxX+"px";
+noBtn.style.top=Math.random()*maxY+"px";
+}
+
+noBtn.addEventListener("mouseenter",teaseMove);
+noBtn.addEventListener("touchstart",teaseMove);
+
+</script>
+
+</body>
+</html>
